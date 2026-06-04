@@ -161,9 +161,12 @@ export default function SweetBloom() {
   const filteredDishes = useMemo(() => {
     return DISHES.filter((d: Dish) => {
       if (q && !String(loc(d, "name", lang)).toLowerCase().includes(q)) return false;
+      const av = isAvailable(d.id);
+      if (availFilter === "available" && !av) return false;
+      if (availFilter === "out" && av) return false;
       return true;
     });
-  }, [query, lang]);
+  }, [query, lang, availFilter, isAvailable, DISHES]);
 
   // center active category bubble when category changes
   const catsRef = useRef<HTMLDivElement>(null);
