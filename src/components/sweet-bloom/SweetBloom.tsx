@@ -170,16 +170,7 @@ export default function SweetBloom() {
     });
   }, [query, lang, availFilter, isAvailable, DISHES]);
 
-  // center active category bubble when category changes
   const catsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const c = catsRef.current;
-    if (!c) return;
-    const active = c.querySelector<HTMLButtonElement>(`.cat[data-cat-id="${category}"]`);
-    if (!active) return;
-    const target = active.offsetLeft + active.offsetWidth / 2 - c.offsetWidth / 2;
-    c.scrollTo({ left: target, behavior: "smooth" });
-  }, [category]);
 
   function copy(val: string) {
     const finish = () => {
