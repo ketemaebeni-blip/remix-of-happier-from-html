@@ -33,6 +33,7 @@ export default function SweetBloom() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [screen, setScreen] = useState<Screen>("home");
   const [category, setCategory] = useState<string>("all");
+  const [availFilter, setAvailFilter] = useState<"all" | "available" | "out">("all");
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Dish | null>(null);
   const [langOpen, setLangOpen] = useState(false);
@@ -160,9 +161,12 @@ export default function SweetBloom() {
   const filteredDishes = useMemo(() => {
     return DISHES.filter((d: Dish) => {
       if (q && !String(loc(d, "name", lang)).toLowerCase().includes(q)) return false;
+      const av = isAvailable(d.id);
+      if (availFilter === "available" && !av) return false;
+      if (availFilter === "out" && av) return false;
       return true;
     });
-  }, [query, lang]);
+  }, [query, lang, availFilter, isAvailable, DISHES]);
 
   // center active category bubble when category changes
   const catsRef = useRef<HTMLDivElement>(null);
@@ -298,6 +302,23 @@ export default function SweetBloom() {
               </svg>
             </button>
           </div>
+          <div className="avail-filter" role="tablist" aria-label="Availability filter">
+            {([
+              ["all", "All cakes"],
+              ["available", "Available"],
+              ["out", "Out of stock"],
+            ] as const).map(([id, label]) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={availFilter === id}
+                className={"avail-pill" + (availFilter === id ? " active" : "") + (id === "out" ? " danger" : id === "available" ? " ok" : "")}
+                onClick={() => setAvailFilter(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <div className="cats-wrapper">
             <div className="cats" ref={catsRef} role="tablist">
               {CATEGORIES.map((cat: any) => {
@@ -364,7 +385,7 @@ export default function SweetBloom() {
                             <span className={"badge" + (isCyan ? " cyan" : "")}>{d.tag}</span>
                             <div className="card-img">
                               <img src={d.img} alt={loc(d, "name", lang)} loading="lazy" />
-                              {!available && <div className="sold-out">Out of Stock</div>}
+                              {!available && <div className="sold-ribbon">SOLD OUT</div>}
                               <span
                                 className={"status-mark " + (available ? "yes" : "no")}
                                 aria-label={available ? "Available" : "Unavailable"}
@@ -379,6 +400,9 @@ export default function SweetBloom() {
                             </div>
                             <h3>{loc(d, "name", lang)}</h3>
                             <p className="desc">{loc(d, "sub", lang)}</p>
+                            <div className={"avail-label " + (available ? "ok" : "out")}>
+                              {available ? "In stock" : "Currently unavailable"}
+                            </div>
                             <div className="card-foot">
                               <div className="price">
                                 <em>ETB </em>
@@ -386,7 +410,8 @@ export default function SweetBloom() {
                               </div>
                               <button
                                 className="add-btn"
-                                aria-label="Add to order"
+                                aria-label={available ? "Add to order" : "Unavailable — currently out of stock"}
+                                title={available ? "Add to order" : "Unavailable — currently out of stock"}
                                 disabled={!available}
                                 onClick={(e) => {
                                   e.stopPropagation();
