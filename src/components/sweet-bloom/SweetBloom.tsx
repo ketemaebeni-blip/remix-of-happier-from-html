@@ -170,16 +170,7 @@ export default function SweetBloom() {
     });
   }, [query, lang, availFilter, isAvailable, DISHES]);
 
-  // center active category bubble when category changes
   const catsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const c = catsRef.current;
-    if (!c) return;
-    const active = c.querySelector<HTMLButtonElement>(`.cat[data-cat-id="${category}"]`);
-    if (!active) return;
-    const target = active.offsetLeft + active.offsetWidth / 2 - c.offsetWidth / 2;
-    c.scrollTo({ left: target, behavior: "smooth" });
-  }, [category]);
 
   function copy(val: string) {
     const finish = () => {
@@ -323,31 +314,58 @@ export default function SweetBloom() {
           </div>
           <div className="cats-wrapper">
             <div className="cats" ref={catsRef} role="tablist">
-              {CATEGORIES.map((cat: any) => {
-                const active = category === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    className={"cat" + (active ? " active" : "")}
-                    role="tab"
-                    aria-selected={active}
-                    data-cat-id={cat.id}
-                    onClick={() => {
-                      setCategory(cat.id);
-                      if (cat.id === "all") {
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      } else {
-                        catSectionRefs.current[cat.id]?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
-                    }}
-                  >
-                    <div className="cat-bubble">
-                      <img src={cat.img} alt={tCat(lang, cat.id)} draggable={false} />
-                    </div>
-                    <span>{tCat(lang, cat.id)}</span>
-                  </button>
-                );
-              })}
+              <div className="cats-track">
+                {CATEGORIES.map((cat: any) => {
+                  const active = category === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      className={"cat" + (active ? " active" : "")}
+                      role="tab"
+                      aria-selected={active}
+                      data-cat-id={cat.id}
+                      onClick={() => {
+                        setCategory(cat.id);
+                        if (cat.id === "all") {
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        } else {
+                          catSectionRefs.current[cat.id]?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                      }}
+                    >
+                      <div className="cat-bubble">
+                        <img src={cat.img} alt={tCat(lang, cat.id)} draggable={false} />
+                      </div>
+                      <span>{tCat(lang, cat.id)}</span>
+                    </button>
+                  );
+                })}
+                {CATEGORIES.map((cat: any) => {
+                  const active = category === cat.id;
+                  return (
+                    <button
+                      key={cat.id + "-dup"}
+                      className={"cat" + (active ? " active" : "")}
+                      role="tab"
+                      aria-selected={active}
+                      data-cat-id={cat.id}
+                      onClick={() => {
+                        setCategory(cat.id);
+                        if (cat.id === "all") {
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        } else {
+                          catSectionRefs.current[cat.id]?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                      }}
+                    >
+                      <div className="cat-bubble">
+                        <img src={cat.img} alt={tCat(lang, cat.id)} draggable={false} />
+                      </div>
+                      <span>{tCat(lang, cat.id)}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
           <div ref={menuRef}>
