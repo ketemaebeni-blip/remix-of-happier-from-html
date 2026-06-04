@@ -385,7 +385,7 @@ export default function SweetBloom() {
                             <span className={"badge" + (isCyan ? " cyan" : "")}>{d.tag}</span>
                             <div className="card-img">
                               <img src={d.img} alt={loc(d, "name", lang)} loading="lazy" />
-                              {!available && <div className="sold-out">Out of Stock</div>}
+                              {!available && <div className="sold-ribbon">SOLD OUT</div>}
                               <span
                                 className={"status-mark " + (available ? "yes" : "no")}
                                 aria-label={available ? "Available" : "Unavailable"}
@@ -400,6 +400,9 @@ export default function SweetBloom() {
                             </div>
                             <h3>{loc(d, "name", lang)}</h3>
                             <p className="desc">{loc(d, "sub", lang)}</p>
+                            <div className={"avail-label " + (available ? "ok" : "out")}>
+                              {available ? "In stock" : "Currently unavailable"}
+                            </div>
                             <div className="card-foot">
                               <div className="price">
                                 <em>ETB </em>
@@ -407,7 +410,8 @@ export default function SweetBloom() {
                               </div>
                               <button
                                 className="add-btn"
-                                aria-label="Add to order"
+                                aria-label={available ? "Add to order" : "Unavailable — currently out of stock"}
+                                title={available ? "Add to order" : "Unavailable — currently out of stock"}
                                 disabled={!available}
                                 onClick={(e) => {
                                   e.stopPropagation();
