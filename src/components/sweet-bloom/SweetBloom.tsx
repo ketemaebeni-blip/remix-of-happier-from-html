@@ -302,6 +302,23 @@ export default function SweetBloom() {
               </svg>
             </button>
           </div>
+          <div className="avail-filter" role="tablist" aria-label="Availability filter">
+            {([
+              ["all", "All cakes"],
+              ["available", "Available"],
+              ["out", "Out of stock"],
+            ] as const).map(([id, label]) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={availFilter === id}
+                className={"avail-pill" + (availFilter === id ? " active" : "") + (id === "out" ? " danger" : id === "available" ? " ok" : "")}
+                onClick={() => setAvailFilter(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <div className="cats-wrapper">
             <div className="cats" ref={catsRef} role="tablist">
               {CATEGORIES.map((cat: any) => {
