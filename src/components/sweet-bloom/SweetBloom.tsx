@@ -162,6 +162,8 @@ export default function SweetBloom() {
     return DISHES.filter((d: Dish) => {
       if (q && !String(loc(d, "name", lang)).toLowerCase().includes(q)) return false;
       const av = isAvailable(d.id);
+      // Hide out-of-stock cakes from customers by default.
+      if (availFilter === "all" && !av) return false;
       if (availFilter === "available" && !av) return false;
       if (availFilter === "out" && av) return false;
       return true;
