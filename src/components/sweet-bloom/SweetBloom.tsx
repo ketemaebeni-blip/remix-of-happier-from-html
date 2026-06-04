@@ -33,6 +33,7 @@ export default function SweetBloom() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [screen, setScreen] = useState<Screen>("home");
   const [category, setCategory] = useState<string>("all");
+  const [availFilter, setAvailFilter] = useState<"all" | "available" | "out">("all");
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Dish | null>(null);
   const [langOpen, setLangOpen] = useState(false);
