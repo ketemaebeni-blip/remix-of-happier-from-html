@@ -14,16 +14,120 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cake_availability: {
+        Row: {
+          available: boolean
+          cake_id: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          available?: boolean
+          cake_id: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          available?: boolean
+          cake_id?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      cake_availability_log: {
+        Row: {
+          available: boolean
+          cake_id: number
+          changed_at: string
+          changed_by: string | null
+          changed_by_email: string | null
+          id: string
+        }
+        Insert: {
+          available: boolean
+          cake_id: number
+          changed_at?: string
+          changed_by?: string | null
+          changed_by_email?: string | null
+          id?: string
+        }
+        Update: {
+          available?: boolean
+          cake_id?: number
+          changed_at?: string
+          changed_by?: string | null
+          changed_by_email?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      cake_overrides: {
+        Row: {
+          cake_id: number
+          category: string | null
+          image_url: string | null
+          name: string | null
+          price: number | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          cake_id: number
+          category?: string | null
+          image_url?: string | null
+          name?: string | null
+          price?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          cake_id?: number
+          category?: string | null
+          image_url?: string | null
+          name?: string | null
+          price?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +254,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
