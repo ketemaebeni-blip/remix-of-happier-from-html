@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { setCakeAvailability } from "@/lib/cake-admin.functions";
 
 /** Hardcoded manager account — only this email is granted admin role on signup. */
 export const ADMIN_EMAIL = "admin@selamcake.com";
@@ -10,6 +12,7 @@ export const ADMIN_EMAIL = "admin@selamcake.com";
  */
 export function useUnavailable() {
   const [ids, setIds] = useState<number[]>([]);
+  const setCakeAvailabilityFn = useServerFn(setCakeAvailability);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase
@@ -38,17 +41,7 @@ export function useUnavailable() {
   }, [load]);
 
   const setAvailable = useCallback(async (id: number, available: boolean) => {
-    const { data: u } = await supabase.auth.getUser();
-    const { error } = await supabase
-      .from("cake_availability")
-      .upsert(
-        { cake_id: id, available, updated_at: new Date().toISOString(), updated_by: u.user?.id ?? null },
-        { onConflict: "cake_id" },
-      );
-    if (error) {
-      console.error("Update availability failed", error);
-      throw error;
-    }
+    await setCakeAvailabilityFn({ data: { cake_id: id, available } });
     // Optimistically update local state and reload — realtime may be filtered
     // by column-level grants on updated_by, so we don't rely on it.
     setIds((prev) => {
@@ -58,7 +51,7 @@ export function useUnavailable() {
       return prev;
     });
     await load();
-  }, [load]);
+  }, [load, setCakeAvailabilityFn]);
 
   return { unavailableIds: ids, setAvailable, isAvailable: (id: number) => !ids.includes(id) };
 }
