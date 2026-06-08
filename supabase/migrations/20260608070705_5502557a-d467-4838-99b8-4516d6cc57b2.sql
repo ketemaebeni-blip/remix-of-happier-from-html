@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.set_cake_availability(integer, boolean);

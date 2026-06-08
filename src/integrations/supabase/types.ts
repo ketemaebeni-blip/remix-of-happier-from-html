@@ -125,10 +125,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      set_cake_availability: {
-        Args: { _available: boolean; _cake_id: number }
-        Returns: undefined
-      }
     }
     Enums: {
       app_role: "admin" | "user"
