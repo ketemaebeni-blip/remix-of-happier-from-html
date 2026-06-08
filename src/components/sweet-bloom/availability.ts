@@ -49,7 +49,16 @@ export function useUnavailable() {
       console.error("Update availability failed", error);
       throw error;
     }
-  }, []);
+    // Optimistically update local state and reload — realtime may be filtered
+    // by column-level grants on updated_by, so we don't rely on it.
+    setIds((prev) => {
+      const has = prev.includes(id);
+      if (available && has) return prev.filter((x) => x !== id);
+      if (!available && !has) return [...prev, id];
+      return prev;
+    });
+    await load();
+  }, [load]);
 
   return { unavailableIds: ids, setAvailable, isAvailable: (id: number) => !ids.includes(id) };
 }
